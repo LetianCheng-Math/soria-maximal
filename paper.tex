@@ -1,0 +1,493 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathptmx,tgtermes}
+\usepackage[left=27.5mm,right=27.5mm,top=23mm,bottom=27mm,footskip=13mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{182D42}
+\definecolor{teal}{HTML}{00685E}
+\definecolor{muted}{HTML}{455F72}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A sharp L log L bound for Soria's rectangles},
+pdfauthor={Letian Cheng},pdfsubject={A single sign change criterion for rectangular maximal operators}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{teal!55}\leaders\hrule height\footrulewidth\hfill}}
+\fancyfoot[L]{\small\color{muted}Letian Cheng\qquad\textperiodcentered\qquad Rectangular maximal operators}
+\fancyfoot[R]{\small\color{ink}\textbf{\thepage}}
+\linespread{1.245}
+\setlength{\parskip}{6.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\sect}[2]{\par\phantomsection\addcontentsline{toc}{section}{#1. #2}%
+\noindent{\large\bfseries\color{ink}#1\enspace #2}\par\nobreak}
+\newcommand{\head}[1]{\par\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=2.3em\hangafter=1\makebox[2.3em][l]{\color{teal}#1}#2}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\F}{\mathcal F}
+\newcommand{\qedend}{\unskip\nobreak\hfill$\square$}
+\newcommand{\git}{https://github.com/LetianCheng-Math/soria-maximal}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\dotcup}{\mathbin{\dot{\cup}}}
+\newcommand{\cond}[2]{\EE[#1\mid #2]}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{6pt}
+\begin{center}
+{\small\bfseries\color{teal} HARMONIC ANALYSIS \quad / \quad 42B25 \enspace 28A15 \enspace 60G46\par}
+\vspace{7pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{ink}A sharp $L\log L$ bound for Soria's rectangles\par}
+\vspace{4pt}
+{\large Letian Cheng\par}
+\vspace{2pt}
+{\small\color{muted} Research draft \enspace$\cdot$\enspace 20 December 2026\par}
+\end{center}
+\noindent{\color{teal}\rule{\linewidth}{0.6pt}}
+\par\noindent
+\textbf{Abstract.}
+We prove the weak $L\log L$ estimate for the four-dimensional maximal
+operator with side lengths $s,t,(st)^{1/2},(st^2)^{1/3}$.
+More generally, one logarithm suffices whenever the coordinatewise
+differences of two side-length vectors change sign at most once in a fixed
+order. This includes all two-parameter monomial families with nonnegative
+exponents. The proof orders dyadic refinements so that each pair is
+exchanged at most once. Two entropy estimates control the mixed differences
+introduced by these exchanges.
+
+\medskip
+\sect{1}{A criterion on the side lengths}
+For $\LL\subset(0,\infty)^d$, let $M_{\LL}f(x)$ be the supremum of the
+averages of $|f|$ over open axis-parallel rectangles containing $x$ whose
+side-length vector belongs to $\LL$. We allow all translates and take $f$ locally integrable. Write
+$\Psi(t)=t\log(e+t)$ for $t\ge0$.
+
+\head{Theorem 1.}
+Suppose the coordinates have a fixed order in which, for every $a,b\in\LL$,
+the list $a_i-b_i$ changes sign at most once after zeros are removed.
+For every $\lambda>0$,
+\begin{equation}
+ |\{M_{\LL} f>\lambda\}|\le C_d\int_{\R^d}\Psi(|f|/\lambda)\,dx .
+ \tag{1}
+\end{equation}
+The constant depends only on $d$.
+
+\head{Soria's example.}
+As noted in [2, p.~7], Soria [1, p.~7] singled out the following
+four sides in his 1986 paper on Zygmund's differentiation problem.
+\[
+       s,\quad t,\quad u=(st)^{1/2},\quad v=(st^2)^{1/3}.
+\]
+Order them as $(s,u,v,t)$. Their logarithms sample an affine function
+at $0,1/2,2/3,1$, so Theorem~1 applies. Martikainen [2, Theorem~E and
+p.~8] obtained the exponent $3/2$ on the logarithm and asked whether
+one suffices. Estimate (1) gives the sharp exponent. The lower bound
+already comes from the two free sides.
+
+Soria also showed that two arbitrary nondecreasing functions of $s,t$
+can require two logarithms. Our hypothesis constrains how these sides can vary together.
+We work throughout with Lebesgue measure.
+\newpage
+\sect{2}{Ordering the refinements}
+On a probability space take $d$ independent strings of independent fair
+bits. String $i$ has length $n_i$. For $k=(k_1,\ldots,k_d)$ with
+$0\le k_i\le n_i$, reveal the first $k_i$ bits of string $i$, and let
+$F_k$ be the conditional mean of a nonnegative function $f$ of all the bits.
+Identify $k$ with the set of revealed bits, and write $F_S$ for the
+same average when this set is denoted by $S$. Thus $F_\varnothing=\EE f$.
+
+\head{Proposition 2.}
+If a family $\mathcal K$ of depth vectors satisfies the sign condition of
+Theorem~1 in the order $1,\ldots,d$, then
+\begin{equation}
+       \PP\{\max_{k\in\mathcal K}F_k>1\}
+       \le C_d\,\EE\Psi(f).
+       \tag{2}
+\end{equation}
+There is no dependence on the lengths of the strings.
+
+A word lists every bit once, in the natural order within each string.
+Each initial segment, or prefix, specifies one of our averages. The initial
+word $w_0$ lists all of string 1, then string 2, and so on. Write $a<b$ for
+this initial order of the bits, and $i(a)$ for the string containing $a$.
+
+\head{Lemma 3.}
+Starting at $w_0$, one can visit every member of $\mathcal K$ as a prefix
+by exchanging adjacent bits from distinct strings. Each exchange has
+the form $ab\mapsto ba$ with $a<b$, so no pair is exchanged twice.
+
+\head{Proof.}
+Process the sets $S$ in increasing colexicographic order. Thus $S$ precedes
+$T$ if the largest bit on which they differ belongs to $T$.
+For every earlier $S$ and later $T$,
+\begin{equation}
+            a<b \qquad (a\in S\setminus T,\ b\in T\setminus S).
+            \tag{3}
+\end{equation}
+Indeed, the two differences use disjoint strings. The last nonzero
+coordinate of $k(T)-k(S)$ is positive, so all its negative coordinates
+come before all its positive ones. This is the strong separation
+condition of Leclerc and Zelevinsky [4] on the sets of revealed bits.
+
+To process $S$, move its bits to the front by adjacent exchanges,
+preserving the relative orders inside $S$ and its complement.
+This never reverses two bits of one string. Suppose some exchange
+first undoes an earlier one. The original exchange put $b$ before $a$
+with $a<b$, when processing a set containing $b$ but not $a$.
+The current set contains $a$ but not $b$, contradicting (3).
+Each processed set is a prefix upon completion.\qedend
+
+\head{Example.}
+With one bit per string, consider the sets $\{1,3\}$ and $\{3,4\}$.
+One sequence of words is
+\[
+  1234\ \longrightarrow\ 1324\ \longrightarrow\ 3124\
+       \longrightarrow\ 3142\ \longrightarrow\ 3412 .
+\]
+The two target sets are prefixes of the second and last words.
+We will estimate the maximum over all prefixes, including the extra
+ones. This permits stopping at the first crossing of a level.
+\newpage
+\sect{3}{The cost of one exchange}
+Put $\phi_c(t)=(t+c)\log(1+t/c)-t$ for $c=1,2$, and
+$\Phi=\phi_1+\phi_2$. These functions are convex and vanish at zero.
+Since $\phi_c'(t)=\log(1+t/c)$,
+\[
+                  0\le \Phi(t)\le 2t\log(1+t)\le2\Psi(t).
+\]
+Consider four nonnegative entries $x_{ij}$, $i,j\in\{+,-\}$,
+with row means $r_i$, column means $s_j$ and grand mean $m$. Define
+\[
+ \mathcal D_\phi=\tfrac14\sum_{i,j}\phi(x_{ij})+\phi(m)
+    -\tfrac12\sum_i\phi(r_i)-\tfrac12\sum_j\phi(s_j),
+ \qquad z=\tfrac14(x_{++}-x_{+-}-x_{-+}+x_{--}).
+\]
+
+\head{Lemma 4.}
+We have $\mathcal D_\Phi\ge0$. When $m\le1$,
+\begin{equation}
+                         z^2\le864\,\mathcal D_\Phi .
+                         \tag{4}
+\end{equation}
+
+\head{Proof.}
+For $c=1,2$ write $y_{ij}=x_{ij}+c$, $h=m+c$, $R_i=r_i+c$,
+$S_j=s_j+c$. Set $L(u,v)=u\log(u/v)-u+v$. Expanding the logarithms
+and using the row and column sums gives
+\begin{equation}
+       h\mathcal D_{\phi_c}
+        =\tfrac14\sum_{i,j} L(h y_{ij},R_i S_j).
+        \tag{5}
+\end{equation}
+In particular, the linear terms cancel because the two arrays have the
+same total mass. In detail, dividing the right side by $h$ leaves
+\[
+  \tfrac14\sum_{i,j} y_{ij}\log y_{ij}+h\log h
+      -\tfrac12\sum_i R_i\log R_i-\tfrac12\sum_j S_j\log S_j .
+\]
+This equals $\mathcal D_{\phi_c}$ since adding an affine function to
+$\phi_c$ leaves its difference unchanged.
+
+For $u,v>0$ the inequality
+$\log t\le t-1$ at $t=\sqrt{v/u}$ gives
+$L(u,v)\ge(\sqrt u-\sqrt v)^2$. This proves nonnegativity.
+
+Suppose $m\le1$. Since $h\le3$, both arguments in (5) are at most
+$4h^2\le36$. Thus $(u-v)^2\le144L(u,v)$ there.
+All four differences $h y_{ij}-R_iS_j$ are, up to sign,
+\[
+                   D_c=\tfrac14(y_{++}y_{--}-y_{+-}y_{-+}).
+\]
+Consequently $D_c^2\le144h\mathcal D_{\phi_c}\le432\mathcal D_{\phi_c}$.
+The determinant is affine in $c$, and $D_2-D_1=z$.
+Now $z^2\le2D_1^2+2D_2^2$ proves (4).\qedend
+
+One shift alone would miss a rank-one table $(x_{ij}+c)$ with $z\ne0$.
+The two shifts recover the mixed difference without any lower bound on
+the individual entries.
+
+\head{Verification.}
+The accompanying \href{\git/blob/main/SoriaEntropy.lean}{Lean file}
+proves the two assertions of Lemma~4 using the shifted entropy gaps
+in (5). Section~5 describes the separate verification of the stopping argument.
+\newpage
+\sect{4}{An energy estimate along the words}
+Fix the sequence of words in Lemma~3. For a word $w$, let $S_w(a)$
+denote the set of bits before $a$, and put
+\[
+ H(S)=\EE\Phi(F_S),\qquad
+ d_a(w)= F_{S_w(a)\cup\{a\}}-F_{S_w(a)} .
+\]
+Assign string $i$ the weight $d-i$. Define
+\[
+ \mathcal P(w)=\sum_a (d-i(a))
+           \big[H(S_w(a)\cup\{a\})-H(S_w(a))\big].
+\]
+All increments are nonnegative by conditional Jensen. Without weights
+they telescope, so $0\le\mathcal P(w)\le(d-1)\EE\Phi(f)$.
+
+For an exchange $ab\mapsto ba$, write $S$ for the bits before this pair.
+Use $Sa,Sb,Sab$ for adjunction of the indicated bits to $S$, and put
+\[
+       \Delta_{ab}=F_{Sab}-F_{Sa}-F_{Sb}+F_S,\qquad
+       B_{ab}=H(Sab)-H(Sa)-H(Sb)+H(S).
+\]
+These symbols are unambiguous because a pair is exchanged at most once.
+Only $d_a$ and $d_b$ change. Their changes are $\Delta_{ab}$ and
+$-\Delta_{ab}$, respectively. The same algebra for $H$ gives
+\[
+         \mathcal P(w_{\rm new})-\mathcal P(w_{\rm old})
+                      =(i(b)-i(a))B_{ab}.
+\]
+
+Condition on $S$. The four possible values of $F_{Sab}$ form the table
+of Lemma~4, with $F_S=m$, and $\Delta_{ab}$ equals $z$ up to sign.
+Hence $B_{ab}=\EE\mathcal D_\Phi\ge0$. Define
+\[
+             Z_{ab}=\1_{\{F_S\le1\}}\Delta_{ab}.
+\]
+By (4), $\EE Z_{ab}^2\le864 B_{ab}$. Since $i(b)-i(a)\ge1$,
+summing over the exchanges gives
+\begin{equation}
+           \sum_{a,b}\EE Z_{ab}^2\le864(d-1)\EE\Phi(f).
+           \tag{6}
+\end{equation}
+Here and below, set $Z_{ab}=0$ for pairs that never exchange.
+
+We also truncate the initial increments, writing
+$D_a=\1_{\{F_{S_{w_0}(a)}\le1\}}d_a(w_0)$.
+For a parent mean at most one, both child means lie in $[0,2]$.
+On this interval $\Phi''(t)\ge1/3$. Jensen's inequality for
+$\Phi(t)-t^2/6$ there, and ordinary convexity at other parents, give
+\[
+     \tfrac16\EE D_a^2\le H(S\cup\{a\})-H(S),
+                      \qquad S=S_{w_0}(a).
+\]
+Indeed, on the retained parents the gap for $t^2$ is the conditional
+variance of the child means. Summing along the initial word yields
+\begin{equation}
+                 \sum_a\EE D_a^2\le6\EE\Phi(f).
+                 \tag{7}
+\end{equation}
+\newpage
+\sect{5}{Reconstruction at the first crossing}
+For a prefix $T$ of any visited word $w$, sum the increments $d_a(w)$
+over $a\in T$. A past exchange contributes zero if both bits are in
+$T$ or both are outside. If it separates the two, only the later bit
+in the initial order can be in $T$, because the pair stays reversed.
+Conversely every pair $a<b$ with $a\notin T$, $b\in T$ has already
+exchanged. We obtain the exact identity
+\begin{equation}
+       F_T=F_\varnothing+\sum_{a\in T}d_a(w_0)
+                    -\sum_{a<b,\ a\notin T,\ b\in T}\Delta_{ab}.
+                    \tag{8}
+\end{equation}
+
+\head{Stopping.}
+At a fixed sample point, inspect the prefixes of $w_0$ in order, then
+the new prefix created by each exchange. This visits every prefix that
+occurs. If $T$ is the first prefix where $F_T>1$, then
+\begin{equation}
+       F_T=F_\varnothing+\sum_{a\in T}D_a
+                     -\sum_{a<b,\ a\notin T,\ b\in T}Z_{ab}.
+                     \tag{9}
+\end{equation}
+For a crossing in the initial word there is no pair sum, and the earlier
+parent means are at most one. For a later crossing, all initial prefixes
+were tested. Every pair in (8) exchanged no later than the current step,
+and its parent $S$ was a prefix before that exchange. The
+new prefix is $Sb$, whereas $S$ itself was seen strictly earlier.
+Thus every cutoff used in (9) equals one. We need no identity after the first crossing.
+
+\head{Verification.}
+In \href{\git/blob/main/SoriaSweep.lean}{the Lean proof}, a word is a list
+of distinct natural numbers. The means $F_S$ are arbitrary real values at
+the given point. The proof tracks the contribution of each past exchange
+and shows that its parent has already been inspected.
+
+\head{Maximal partial sums.}
+Let $E^i_p$ average over bits of string $i$ after position $p$, leaving
+all other strings fixed. Put $D^i=\sum_{a:\,i(a)=i}D_a$.
+The summand at position $p$ depends on no later bit of that string and
+has mean zero in the bit at $p$. Hence the corresponding partial sum is
+$E^i_pD^i$. Doob's $L^2$ inequality [3] and orthogonality give
+\[
+       \Big\|\max_p |E^i_p D^i|\Big\|_2^2
+                      \le4\sum_{a:\,i(a)=i}\EE D_a^2 .
+\]
+
+For $i<j$, write $Z^{ij}_{pq}$ for $Z_{ab}$ when $a,b$ have positions
+$p,q$ in those two strings. Put $Z^{ij}=\sum_{p,q} Z^{ij}_{pq}$.
+Each term has mean zero in either indicated bit separately, with
+all other bits fixed. Indeed the mixed difference has this property
+and its cutoff uses neither bit. The term uses no later bit of either
+string. These facts imply pairwise orthogonality for fixed $i,j$,
+even though the other strings can occur at different depths.
+In fact, if $p<p'$, averaging the product over the bit at $p'$ gives
+zero. For $p=p'$ and $q\ne q'$ use the later bit of string $j$.
+\newpage
+\sect{6}{The maximal estimate}
+For a prefix $T$ of depths $k_i,k_j$, the contribution of the pair
+$i<j$ to the sum in (9) is
+\[
+      \sum_{p>k_i,\ q\le k_j}Z^{ij}_{pq}
+        =E^j_{k_j}Z^{ij}-E^i_{k_i}E^j_{k_j}Z^{ij}.
+\]
+In particular its maximal absolute value has $L^2$ norm at most
+$6\|Z^{ij}\|_2$. The first term costs a factor two by Doob's inequality.
+For the second use positivity and apply the same inequality twice to
+\[
+      \max_{r,s}|E^i_r E^j_s Z^{ij}|
+          \le\max_r E^i_r\big(\max_s|E^j_s Z^{ij}|\big).
+\]
+
+For completeness, the one-string inequality follows by partitioning
+$\{G>t\}$, $G=\max_p|E^i_p g|$, according to the first crossing.
+On each part the integral of $|g|$ is at least $t$ times its measure.
+Integrating $2t\PP(G>t)\le2\EE[|g|\1_{\{G>t\}}]$ over $t>0$ gives
+$\EE G^2\le2\EE[|g|G]$, as needed.
+
+Let $B$ be the sum of the $d$ initial maxima in Section~5 and the
+$\binom d2$ maxima of these pair contributions. By Cauchy--Schwarz,
+orthogonality and (6)--(7),
+\[
+       \EE B^2\le C_d\Big(\sum_a\EE D_a^2+
+                       \sum_{a,b}\EE Z_{ab}^2\Big)\le C_d'\EE\Phi(f).
+\]
+If $\EE f\le1/2$, a crossing forces $B>1/2$ by (9). Chebyshev's
+inequality gives (2). If $\EE f>1/2$, use $1<2\EE f\le2\EE\Psi(f)$.
+This proves Proposition~2.\qedend
+
+\head{From bits to rectangles.}
+Use three dyadic grids on the line. At length $2^k$, their endpoints are
+\[
+     2^k(\Z+(-1)^k j/3),\qquad j=0,1,2.
+\]
+They are nested within each grid, and their combined endpoints are
+$2^k/3$ apart. Enlarge an interval of length $a$ to a cell of length
+$2^k$ with $4a\le 2^k<8a$. At least one of the grids permits this
+choice. The prescribed length depends monotonically on $a$ alone.
+
+Apply this in every coordinate. In each of $3^d$ product grids the
+resulting depth vectors still satisfy the sign condition, since rounding
+can only erase strict comparisons and passing to depths reverses all signs.
+It suffices to estimate dyadic averages at level $\lambda/8^d$.
+
+First restrict all grid lengths to $[2^{-N},2^N]$. On each top cube of
+side $2^N$, use normalized Lebesgue measure and the independent bits
+describing its $2N$ dyadic subdivisions in each coordinate.
+Apply (2) to the finest-cell averages of $8^d|f|/\lambda$. Jensen's
+inequality, summation over top cubes and grids, and
+$\Psi(8^dt)\le C_d\Psi(t)$ give (1) uniformly in $N$.
+Letting $N$ increase proves Theorem~1.\qedend
+\newpage
+\sect{7}{Consequences and sharpness}
+\head{Successive monotone dependence.}
+Starting from $s,t>0$, set $u_0=s$ and
+\[
+             u_i=\phi_i(u_{i-1},t),\qquad 1\le i\le r ,
+\]
+where each $\phi_i$ is positive and nondecreasing in both variables.
+The sides $(s,u_1,\ldots,u_r,t)$ satisfy (1). Indeed, if $t\le t'$,
+the first inequality $u_i\le u_i'$ propagates to every later coordinate.
+This yields a single sign change, including when some comparisons are
+equalities. Repeating each side a fixed number of times preserves the
+condition, so products of cubes are included. For $r=2$ this gives the
+sharp endpoint for the full class in [2, Theorem~E(1)] for Lebesgue
+measure, including $(s,t,st,st^2)$.
+
+The distinction between successive and arbitrary dependence matters
+even for differentiation. Oniani [5, Theorem~3.2] constructs two
+nondecreasing functions of $s,t$ for which the resulting four-dimensional
+basis fails to differentiate $L\log L$.
+
+\head{Monomial sides.}
+For fixed $c_i>0$, let the $i$th side be $c_i s^{a_i}t^{b_i}$.
+Assume there exists $w\in\R^2$ with $(a_i,b_i)\cdot w>0$ for every
+nonzero exponent vector. This includes arbitrary nonnegative exponents.
+Normalize each nonzero vector by its dot product with $w$ and order the
+resulting points along the affine line $z\cdot w=1$. For two choices of
+$s,t$, the signs of the log-length differences are those of a linear
+functional on the ordered points. There is at most one change. Constant
+sides contribute zeros. Thus (1) holds with a constant
+independent of the coefficients and exponents. In the nonnegative case
+one may simply sort the nonconstant sides by $b_i/(a_i+b_i)$.
+
+\head{A lower bound from two free sides.}
+Suppose two side lengths can be prescribed together without restriction.
+For an integer $N\ge2$, use $s=2^j$, $t=2^{N-j}$, $1\le j<N$,
+and choose one admissible rectangle shape for each pair.
+Let $B\ge1$ exceed all the other side lengths in these finitely many shapes.
+Place the free sides first and put
+\[
+           E=(0,1)^2\times(0,2B)^{d-2}.
+\]
+On $(s/2,s)\times(t/2,t)\times(0,2B)^{d-2}$ the average of $\1_E$
+on a suitable translate is $2^{-N}$. Use $(0,s)\times(0,t)$
+in the first two coordinates, and keep each remaining interval inside
+$(0,2B)$. The displayed regions are disjoint as $j$ varies. Hence
+\begin{equation}
+       |\{M_{\LL}\1_E>2^{-N-1}\}|\ge (N-1)2^{N-2}|E|.
+       \tag{10}
+\end{equation}
+Any Young function on the right of (1) must therefore dominate
+$t\log t$ at infinity, first on powers of two and then by monotonicity.
+This proves sharpness for every successive family above, including
+Soria's. It also applies whenever two monomial exponent vectors are
+linearly independent, by solving for $\log s,\log t$.
+\newpage
+\sect{8}{Differentiation for Soria's family}
+Let $f\in L\log L_{\mathrm{loc}}(\R^4)$. For almost every $x$, the averages
+of $f$ over Soria's rectangles containing $x$ converge to $f(x)$ as
+their diameters tend to zero. Indeed, on a bounded cube truncate
+$f$ outside a larger cube. For every fixed $\epsilon>0$ approximate this
+truncation by continuous functions $g$ of compact support with
+$\int\Psi(|f-g|/\epsilon)\to0$, writing $f$ for the truncation.
+This follows by cutting off large values and approximating the bounded
+part in $L^1$ with the same uniform bound. Apply (1) to $f-g$ and
+Chebyshev's inequality to $|f-g|$. Continuous functions differentiate
+directly, so the set with limiting upper error above $2\epsilon$ is null.
+
+\head{Optimality.}
+Let $\Theta$ be a Young function with $\Theta(t)=o(t\log t)$.
+We construct a periodic $f$ with $\int_{[0,1]^4}\Theta(f)<\infty$
+whose upper averages are infinite almost everywhere.
+
+Soria's family is closed under common dilation. At stage $k\ge1$ fix a large
+integer $N=N(k)$ to be chosen below. Shrink the set $E$ and the regions in (10) together into the unit cube so all
+witnessing rectangles have diameter below $2^{-k}$. View the resulting
+sets on the unit torus. Write $e$ for the measure of the shrunken set
+and $h$ for the measure of the union of the regions. Then
+$h/e\ge(N-1)2^{N-2}$. Take $\lceil k/h\rceil$ independent uniform
+translates of the configuration. The expected uncovered measure is at most
+$\exp(-k)$, so fix translates attaining this bound or better.
+
+Let $f_k=k2^N$ on the union of the translated copies of the shrunken
+set and zero elsewhere. Periodic extension preserves the witnesses.
+At every covered point some average of $f_k$ is at least $k$. Moreover
+\[
+       \int_{[0,1]^4}\Theta(2^k f_k)
+         \le\frac{(k+1)\Theta(2^k k2^N)}{(N-1)2^{N-2}}.
+\]
+For each fixed $k$, choose $N$ large enough that this is at most one.
+Convexity with weights $2^{-k}$ gives $\int_{[0,1]^4}\Theta(\sum_k f_k)\le1$.
+Since the uncovered measures are summable, almost every point has
+witnesses for all sufficiently large $k$.\qedend
+
+\medskip
+\phantomsection\addcontentsline{toc}{section}{References}\noindent{\large\bfseries\color{ink}References}\par
+{\small\setlength{\parskip}{3pt}
+\refitem{[1]}{F. Soria, \href{https://doi.org/10.2307/1971350}{Examples and counterexamples to a conjecture in the theory of differentiation of integrals}, \emph{Ann. of Math.} (2) \textbf{123} (1986), 1--9.}
+\refitem{[2]}{H. Martikainen, \href{https://arxiv.org/abs/2609.23895v3}{The Zygmund conjecture and the geometry of multiparameter maximal operators}, arXiv:2609.23895v3 (4 December 2026), especially pp.~7--8.}
+\refitem{[3]}{J. L. Doob, \emph{Stochastic Processes}, Wiley, New York, 1953.}
+\refitem{[4]}{B. Leclerc and A. Zelevinsky, Quasicommuting families of quantum Pl\"ucker coordinates, \emph{Amer. Math. Soc. Transl.} (2) \textbf{181} (1998), 85--108.}
+\refitem{[5]}{G. Oniani, \href{https://doi.org/10.4064/sm260514-23-9}{Counterexamples to Zygmund's differentiation conjecture for C\'ordoba-type bases}, \emph{Studia Math.}, online 14 December 2026.}
+}
+\end{document}
