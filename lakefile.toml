@@ -1,5 +1,5 @@
 name = "soriaMaximal"
-defaultTargets = ["SoriaEntropy", "SoriaSweep"]
+defaultTargets = ["SoriaEntropy", "SoriaSweep", "SoriaEnergy", "SoriaMaximal", "SoriaCube", "SoriaLocal", "SoriaPathBounds"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,18 @@ name = "SoriaEntropy"
 
 [[lean_lib]]
 name = "SoriaSweep"
+
+[[lean_lib]]
+name = "SoriaEnergy"
+
+[[lean_lib]]
+name = "SoriaMaximal"
+
+[[lean_lib]]
+name = "SoriaCube"
+
+[[lean_lib]]
+name = "SoriaLocal"
+
+[[lean_lib]]
+name = "SoriaPathBounds"

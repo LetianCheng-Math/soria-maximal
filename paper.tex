@@ -48,7 +48,7 @@ pdfauthor={Letian Cheng},pdfsubject={A single sign change criterion for rectangu
 \vspace{4pt}
 {\large Letian Cheng\par}
 \vspace{2pt}
-{\small\color{muted} Research draft \enspace$\cdot$\enspace 20 December 2026\par}
+{\small\color{muted} Revised draft \enspace$\cdot$\enspace 20 December 2026\par}
 \end{center}
 \noindent{\color{teal}\rule{\linewidth}{0.6pt}}
 \par\noindent
@@ -216,10 +216,10 @@ the individual entries.
 \head{Verification.}
 The accompanying \href{\git/blob/main/SoriaEntropy.lean}{Lean file}
 proves the two assertions of Lemma~4 using the shifted entropy gaps
-in (5). Section~5 describes the separate verification of the stopping argument.
+in (5). The \href{\git/blob/main/NOTES.md}{verification notes} describe the other formalized steps.
 \newpage
 \sect{4}{An energy estimate along the words}
-Fix the sequence of words in Lemma~3. For a word $w$, let $S_w(a)$
+Fix the entire path in Lemma~3 before sampling the bits. Let $S_w(a)$
 denote the set of bits before $a$, and put
 \[
  H(S)=\EE\Phi(F_S),\qquad
@@ -230,8 +230,8 @@ Assign string $i$ the weight $d-i$. Define
  \mathcal P(w)=\sum_a (d-i(a))
            \big[H(S_w(a)\cup\{a\})-H(S_w(a))\big].
 \]
-All increments are nonnegative by conditional Jensen. Without weights
-they telescope, so $0\le\mathcal P(w)\le(d-1)\EE\Phi(f)$.
+The increments of $H$ are nonnegative by conditional Jensen. Their sum
+is $\EE\Phi(f)-\Phi(\EE f)$, so $0\le\mathcal P(w)\le(d-1)\EE\Phi(f)$.
 
 For an exchange $ab\mapsto ba$, write $S$ for the bits before this pair.
 Use $Sa,Sb,Sab$ for adjunction of the indicated bits to $S$, and put
@@ -253,15 +253,16 @@ Hence $B_{ab}=\EE\mathcal D_\Phi\ge0$. Define
 \[
              Z_{ab}=\1_{\{F_S\le1\}}\Delta_{ab}.
 \]
-By (4), $\EE Z_{ab}^2\le864 B_{ab}$. Since $i(b)-i(a)\ge1$,
-summing over the exchanges gives
+On $\{F_S\le1\}$ use (4), and on $\{F_S>1\}$ use $\mathcal D_\Phi\ge0$.
+Thus $\EE Z_{ab}^2\le864 B_{ab}$. Each exchange has $i(b)-i(a)\ge1$.
+The potential differences telescope, giving
 \begin{equation}
            \sum_{a,b}\EE Z_{ab}^2\le864(d-1)\EE\Phi(f).
            \tag{6}
 \end{equation}
 Here and below, set $Z_{ab}=0$ for pairs that never exchange.
 
-We also truncate the initial increments, writing
+For the initial word let
 $D_a=\1_{\{F_{S_{w_0}(a)}\le1\}}d_a(w_0)$.
 For a parent mean at most one, both child means lie in $[0,2]$.
 On this interval $\Phi''(t)\ge1/3$. Jensen's inequality for
@@ -270,20 +271,27 @@ $\Phi(t)-t^2/6$ there, and ordinary convexity at other parents, give
      \tfrac16\EE D_a^2\le H(S\cup\{a\})-H(S),
                       \qquad S=S_{w_0}(a).
 \]
-Indeed, on the retained parents the gap for $t^2$ is the conditional
-variance of the child means. Summing along the initial word yields
+The gap for $t^2$ is the conditional variance of the two child means.
+Summing along the initial word yields
 \begin{equation}
                  \sum_a\EE D_a^2\le6\EE\Phi(f).
                  \tag{7}
 \end{equation}
 \newpage
 \sect{5}{Reconstruction at the first crossing}
-For a prefix $T$ of any visited word $w$, sum the increments $d_a(w)$
-over $a\in T$. A past exchange contributes zero if both bits are in
-$T$ or both are outside. If it separates the two, only the later bit
-in the initial order can be in $T$, because the pair stays reversed.
-Conversely every pair $a<b$ with $a\notin T$, $b\in T$ has already
-exchanged. We obtain the exact identity
+Let $T$ be a prefix of a visited word $w$. Summing $d_a(w)$ over
+$a\in T$ gives $F_T-F_\varnothing$. To express this sum using the
+initial word, keep $T$ fixed while following the exchanges up to $w$.
+Each past exchange $ab\mapsto ba$ contributes
+\[
+       \big(\1_{\{a\in T\}}-\1_{\{b\in T\}}\big)\Delta_{ab}.
+\]
+If it separates the two bits, only $b$ can belong to $T$, since $b$ now
+precedes $a$ and the pair cannot exchange again. Conversely, for every
+$a<b$ with $a\notin T$ and $b\in T$, the pair is already reversed in
+$w$. Its order could have changed only by exchanging those two bits.
+An inversion cannot occur within one string, whose bits stay in order.
+Thus the sum below contains precisely the contributing past exchanges.
 \begin{equation}
        F_T=F_\varnothing+\sum_{a\in T}d_a(w_0)
                     -\sum_{a<b,\ a\notin T,\ b\in T}\Delta_{ab}.
@@ -291,102 +299,155 @@ exchanged. We obtain the exact identity
 \end{equation}
 
 \head{Stopping.}
-At a fixed sample point, inspect the prefixes of $w_0$ in order, then
-the new prefix created by each exchange. This visits every prefix that
-occurs. If $T$ is the first prefix where $F_T>1$, then
+At a fixed sample point inspect the prefixes of $w_0$ in order,
+including the empty prefix. At each exchange inspect $Sb$, the only
+new prefix. All shorter and longer prefixes are unchanged as sets.
+If $T$ is the first tested prefix with $F_T>1$, then
 \begin{equation}
        F_T=F_\varnothing+\sum_{a\in T}D_a
                      -\sum_{a<b,\ a\notin T,\ b\in T}Z_{ab}.
                      \tag{9}
 \end{equation}
-For a crossing in the initial word there is no pair sum, and the earlier
-parent means are at most one. For a later crossing, all initial prefixes
-were tested. Every pair in (8) exchanged no later than the current step,
-and its parent $S$ was a prefix before that exchange. The
-new prefix is $Sb$, whereas $S$ itself was seen strictly earlier.
-Thus every cutoff used in (9) equals one. We need no identity after the first crossing.
+For a crossing in the initial word the pair sum is empty, and every
+initial parent needed in (9) has already been tested. At a later crossing
+all initial parents have been tested. For any exchange in (8), its
+parent $S$ was a prefix immediately before that exchange and so was
+seen strictly before the crossing, even for the exchange creating $T$.
+Hence every cutoff used in (9) equals one.
+
+\head{Why the cutoff uses only the parent.}
+Take two bits $a,b$, initially in this order, and put $f=3$ at $(1,1)$
+and zero elsewhere. Then $F_\varnothing=3/4$. At $(0,1)$ the initial
+prefixes have means $3/4,0,0$. The exchange produces the first crossing
+$F_{\{b\}}=3/2$, with $Z_{ab}=-3/4$.
+
+If we multiplied the mixed difference by the indicator of no earlier
+crossing, we would retain only the row $a=0$. With $b=0$ fixed, the
+mean over $a$ would then be $3/8$, destroying cancellation. Instead
+we use (9) only at the first crossing and estimate the same fixed
+arrays $D,Z$ for all sample points.
 
 \head{Verification.}
-In \href{\git/blob/main/SoriaSweep.lean}{the Lean proof}, a word is a list
-of distinct natural numbers. The means $F_S$ are arbitrary real values at
-the given point. The proof tracks the contribution of each past exchange
-and shows that its parent has already been inspected.
-
-\head{Maximal partial sums.}
-Let $E^i_p$ average over bits of string $i$ after position $p$, leaving
-all other strings fixed. Put $D^i=\sum_{a:\,i(a)=i}D_a$.
-The summand at position $p$ depends on no later bit of that string and
-has mean zero in the bit at $p$. Hence the corresponding partial sum is
-$E^i_pD^i$. Doob's $L^2$ inequality [3] and orthogonality give
-\[
-       \Big\|\max_p |E^i_p D^i|\Big\|_2^2
-                      \le4\sum_{a:\,i(a)=i}\EE D_a^2 .
-\]
-
-For $i<j$, write $Z^{ij}_{pq}$ for $Z_{ab}$ when $a,b$ have positions
-$p,q$ in those two strings. Put $Z^{ij}=\sum_{p,q} Z^{ij}_{pq}$.
-Each term has mean zero in either indicated bit separately, with
-all other bits fixed. Indeed the mixed difference has this property
-and its cutoff uses neither bit. The term uses no later bit of either
-string. These facts imply pairwise orthogonality for fixed $i,j$,
-even though the other strings can occur at different depths.
-In fact, if $p<p'$, averaging the product over the bit at $p'$ gives
-zero. For $p=p'$ and $q\ne q'$ use the later bit of string $j$.
+The \href{\git/blob/main/SoriaSweep.lean}{prefix identities} and the
+\href{\git/blob/main/SoriaEnergy.lean}{exclusion of future exchanges}
+are formalized for arbitrary pointwise values $F_S$.
 \newpage
 \sect{6}{The maximal estimate}
-For a prefix $T$ of depths $k_i,k_j$, the contribution of the pair
-$i<j$ to the sum in (9) is
+Let $E^i_r$ average over the bits of string $i$ after position $r$,
+leaving all other strings fixed, for $0\le r\le n_i$. Put
 \[
-      \sum_{p>k_i,\ q\le k_j}Z^{ij}_{pq}
-        =E^j_{k_j}Z^{ij}-E^i_{k_i}E^j_{k_j}Z^{ij}.
+        M_i g=\max_r E^i_r |g|,\qquad
+        \|M_i g\|_2\le2\|g\|_2 .
 \]
-In particular its maximal absolute value has $L^2$ norm at most
-$6\|Z^{ij}\|_2$. The first term costs a factor two by Doob's inequality.
-For the second use positivity and apply the same inequality twice to
+Here is a finite proof of Doob's inequality [3]. Let $m_r$ be the running
+maximum through $r$, starting with $m_{-1}=0$. The increase $e_r=m_r-m_{r-1}$
+is nonnegative and is fixed by $E^i_r$. Whenever $e_r>0$, we have
+$m_r=E^i_r|g|$. Thus
 \[
-      \max_{r,s}|E^i_r E^j_s Z^{ij}|
-          \le\max_r E^i_r\big(\max_s|E^j_s Z^{ij}|\big).
+  \EE(m_r^2-m_{r-1}^2)\le2\EE[(E^i_r|g|)e_r]=2\EE[|g|e_r].
+\]
+The equality holds by averaging on each atom, where $e_r$ is constant.
+Summing over $r$ gives $\EE[(M_i g)^2]\le2\EE[|g|M_i g]$, and the claim
+follows by Cauchy--Schwarz.
+
+\head{Initial terms.}
+Write $D^i_p$ for $D_a$ at position $p$ in string $i$ and
+$D^i=\sum_p D^i_p$. The cutoff uses only earlier bits of the string.
+The increment has mean zero in bit $p$ with all other bits fixed and
+uses no later bit of this string. Hence $E^i_rD^i_p=\1_{\{p\le r\}}D^i_p$.
+The terms are orthogonal, so
+\[
+       A_i=\max_r\Big|\sum_{p\le r}D^i_p\Big|\le M_i D^i,\qquad
+       \EE A_i^2\le4\sum_p\EE (D^i_p)^2 .
 \]
 
-For completeness, the one-string inequality follows by partitioning
-$\{G>t\}$, $G=\max_p|E^i_p g|$, according to the first crossing.
-On each part the integral of $|g|$ is at least $t$ times its measure.
-Integrating $2t\PP(G>t)\le2\EE[|g|\1_{\{G>t\}}]$ over $t>0$ gives
-$\EE G^2\le2\EE[|g|G]$, as needed.
-
-Let $B$ be the sum of the $d$ initial maxima in Section~5 and the
-$\binom d2$ maxima of these pair contributions. By Cauchy--Schwarz,
-orthogonality and (6)--(7),
+\head{Mixed terms.}
+For $i<j$, write $Z_{pq}$ for the entry at positions $p,q$ of these two
+strings, including the zero entries, and put $Z=\sum_{p,q}Z_{pq}$.
+Since the exchange is adjacent and preserves each string's internal
+order, its parent uses exactly the first $p-1$ and $q-1$ bits of these
+strings. Flipping either new bit negates $\Delta_{ab}$ and leaves the
+cutoff unchanged. Consequently
 \[
-       \EE B^2\le C_d\Big(\sum_a\EE D_a^2+
-                       \sum_{a,b}\EE Z_{ab}^2\Big)\le C_d'\EE\Phi(f).
+   E^i_r Z_{pq}=\1_{\{p\le r\}}Z_{pq},\qquad
+   E^j_s Z_{pq}=\1_{\{q\le s\}}Z_{pq}.
 \]
-If $\EE f\le1/2$, a crossing forces $B>1/2$ by (9). Chebyshev's
-inequality gives (2). If $\EE f>1/2$, use $1<2\EE f\le2\EE\Psi(f)$.
-This proves Proposition~2.\qedend
+If $p<p'$, average $Z_{pq}Z_{p'q'}$ over bit $p'$ of string $i$ to get
+zero. For equal $p$ use the later of two distinct positions in string $j$.
+This proves $\|Z\|_2^2=\sum_{p,q}\EE Z_{pq}^2$ for this fixed pair, with
+no restrictions on the other strings. To see why we keep groups separate,
+halve the function in Section~5. Then $\EE[D_b Z_{ab}]=9/64$,
+where $D_b$ is the initial increment at $b$.
+
+For depths $r,s$ the pair sum in (9) is therefore
+\[
+        R^{ij}_{rs}=\sum_{p>r,\ q\le s}Z_{pq}
+         =E^j_s Z-E^i_r E^j_s Z .
+\]
+By positivity, $|E^i_r E^j_s Z|\le E^i_r(M_j Z)\le M_i(M_j Z)$. Hence
+\[
+    A_{ij}=\max_{r,s}|R^{ij}_{rs}|\le M_j Z+M_i(M_j Z),\qquad
+    \|A_{ij}\|_2\le(2+4)\|Z\|_2.
+\]
+\newpage
+\head{Completing the finite estimate.}
+Let $B=\sum_i A_i+\sum_{i<j}A_{ij}$ and $m_d=d+\binom d2$.
+Each prefix contains precisely the initial $k_i$ bits in string $i$.
+For $a<b$ on distinct strings $i<j$, the restriction $a\notin T$,
+$b\in T$ is exactly $p>k_i$, $q\le k_j$. Section~5 shows that future
+exchanges add no terms. Thus at the first crossing
+\[
+                 F_T\le\EE f+B.
+\]
+The depths $k_i$ may depend on the sample point. The maxima defining $B$
+range over all depths, and the arrays in them were fixed before choosing
+$T$. By Cauchy--Schwarz and (6)--(7),
+\[
+\begin{aligned}
+  \EE B^2
+  &\le m_d\left(4\sum_a\EE D_a^2+36\sum_{a,b}\EE Z_{ab}^2\right)\\
+  &\le m_d\big(24+36\cdot864(d-1)\big)\EE\Phi(f).
+\end{aligned}
+\]
+This uses orthogonality only within each string or pair. The factor
+$m_d$ accounts for all cross terms between the maxima.
+If $\EE f\le1/2$, a crossing forces $B>1/2$. Chebyshev's inequality
+and $\Phi\le2\Psi$ give (2). If $\EE f>1/2$, use
+$1<2\EE f\le2\EE\Psi(f)$. This proves Proposition~2.\qedend
 
 \head{From bits to rectangles.}
-Use three dyadic grids on the line. At length $2^k$, their endpoints are
+Use three grids of half-open dyadic cells on the line. At length $2^k$
+their endpoints are
 \[
-     2^k(\Z+(-1)^k j/3),\qquad j=0,1,2.
+      2^k\big(\Z+(-1)^k j/3\big),\qquad j=0,1,2.
 \]
-They are nested within each grid, and their combined endpoints are
-$2^k/3$ apart. Enlarge an interval of length $a$ to a cell of length
-$2^k$ with $4a\le 2^k<8a$. At least one of the grids permits this
-choice. The prescribed length depends monotonically on $a$ alone.
+Each grid is nested since $2(-1)^{k+1}j/3-(-1)^k j/3$ is an integer.
+For length $a>0$, prescribe $L(a)=2^{\lceil\log_2(4a)\rceil}$, so
+$4a\le L(a)<8a$. The combined endpoints are $L(a)/3$ apart. At most
+one grid has an endpoint in the closure of the given interval, so a
+cell of the prescribed length contains it.
 
-Apply this in every coordinate. In each of $3^d$ product grids the
-resulting depth vectors still satisfy the sign condition, since rounding
-can only erase strict comparisons and passing to depths reverses all signs.
-It suffices to estimate dyadic averages at level $\lambda/8^d$.
+Write $\mathcal L'$ for the rounded vectors $(L(a_i))_i$. In every one
+of the $3^d$ product grids use all vectors in $\mathcal L'$. Rounding
+is nondecreasing and can only erase strict comparisons. Passing to
+depths reverses all remaining signs. Each original rectangle is covered
+in at least one grid at a volume cost below $8^d$. Hence its average
+above $\lambda$ forces a dyadic average above $\lambda/8^d$.
 
-First restrict all grid lengths to $[2^{-N},2^N]$. On each top cube of
-side $2^N$, use normalized Lebesgue measure and the independent bits
-describing its $2N$ dyadic subdivisions in each coordinate.
-Apply (2) to the finest-cell averages of $8^d|f|/\lambda$. Jensen's
-inequality, summation over top cubes and grids, and
-$\Psi(8^dt)\le C_d\Psi(t)$ give (1) uniformly in $N$.
-Letting $N$ increase proves Theorem~1.\qedend
+Restrict rounded lengths to $[2^{-N},2^N]$. Each top cube of side $2^N$
+with normalized measure has $2N$ independent subdivision bits per
+coordinate. Apply (2) to the finest-cell averages of $8^d|f|/\lambda$.
+By nesting, their conditional means give the required dyadic averages.
+Jensen's inequality for $\Psi$, summation over top cubes and grids,
+and $\Psi(8^dt)\le8^d(1+d\log8)\Psi(t)$ bound the union of the truncated
+dyadic level sets uniformly in $N$. This union increases to a set containing
+$\{M_{\LL} f>\lambda\}$, proving Theorem~1.\qedend
+
+\head{Verification.}
+The \href{\git/blob/main/SoriaPathBounds.lean}{path energy estimates}
+and the \href{\git/blob/main/SoriaCube.lean}{one- and two-string maximal
+estimates} have Lean proofs on finite bit spaces. The assembly of the
+bounds and the passage to Euclidean rectangles are given here on paper.
 \newpage
 \sect{7}{Consequences and sharpness}
 \head{Successive monotone dependence.}
